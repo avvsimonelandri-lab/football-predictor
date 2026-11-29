@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-11-29T02:22:53",
+ "aggiornato": "2026-11-29T14:30:09",
  "problemi": [],
  "chiave_football_data_org": true,
  "peso_modello": 0.0,
@@ -7,9 +7,9 @@
  "campionati": {
   "Serie A": {
    "fonte": "football-data.co.uk + football-data.org",
-   "giocate": 121,
-   "ultimo": "2026-11-27",
-   "da_football_data_org": 1,
+   "giocate": 124,
+   "ultimo": "2026-11-28",
+   "da_football_data_org": 4,
    "prossime": 6
   },
   "Serie B": {
@@ -77,16 +77,16 @@
   },
   "Eredivisie": {
    "fonte": "football-data.co.uk + football-data.org",
-   "giocate": 121,
-   "ultimo": "2026-11-28",
-   "da_football_data_org": 4,
-   "prossime": 5
+   "giocate": 122,
+   "ultimo": "2026-11-29",
+   "da_football_data_org": 5,
+   "prossime": 4
   },
   "Primeira Liga": {
    "fonte": "football-data.co.uk + football-data.org",
-   "giocate": 99,
-   "ultimo": "2026-11-27",
-   "da_football_data_org": 1,
+   "giocate": 102,
+   "ultimo": "2026-11-28",
+   "da_football_data_org": 4,
    "prossime": 4
   },
   "Jupiler Pro League": {
