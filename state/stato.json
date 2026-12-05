@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-05T00:19:47",
+ "aggiornato": "2026-12-05T08:58:39",
  "problemi": [],
  "chiave_football_data_org": true,
  "peso_modello": 0.0,
@@ -35,9 +35,9 @@
   },
   "LaLiga": {
    "fonte": "football-data.co.uk + football-data.org",
-   "giocate": 154,
-   "ultimo": "2026-12-02",
-   "da_football_data_org": 13,
+   "giocate": 155,
+   "ultimo": "2026-12-04",
+   "da_football_data_org": 14,
    "prossime": 9
   },
   "LaLiga 2": {
