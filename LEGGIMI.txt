@@ -1,4 +1,4 @@
-FOOTBALL PREDICTOR PRO 2.5
+FOOTBALL PREDICTOR PRO 2.6
 ==========================
 
 INSTALLAZIONE (una sola volta, circa 5 minuti)
@@ -92,6 +92,23 @@ AVVERTENZA
 Sono stime statistiche, non certezze. Il modello non conosce infortuni, squalifiche
 e turnover. Il gioco è vietato ai minori e può causare dipendenza.
 
+
+NOVITÀ DELLA VERSIONE 2.6 — RISULTATI ESATTI
+- Prima l'app indicava 1-1 in 3 partite su 4 (874 su 1.160 nello storico), spesso in
+  contrasto con il pronostico 1X2. Ora il "risultato consigliato" è il più probabile tra
+  quelli coerenti con la squadra favorita (se ha almeno il 40%); solo nelle partite
+  davvero equilibrate resta il più probabile in assoluto (di solito 1-1).
+- I gol attesi vengono ricalibrati sulla stima combinata modello + quote: risultato
+  esatto, under/over, goal, multigol e primo tempo sono ora coerenti con l'1X2 mostrato.
+- Accanto al consigliato: i primi 3 risultati e la loro probabilità complessiva.
+- Verifica su 5.183 partite reali 2025/26 (15 campionati, previsioni fatte solo con i
+  dati disponibili prima della partita):
+      risultato esatto indovinato   12,7% (prima)  ->  13,1% (ora)
+      vero risultato tra i primi 3  32,7%          ->  33,7%
+      1-1 indicato                  66% partite    ->  17%
+      coerente con il pronostico    34%            ->  83%
+  Nessun modello può fare molto meglio: anche il risultato più probabile esce circa
+  1 volta su 8. Le probabilità mostrate sono calibrate (12% previsto = 12% osservato).
 
 NOVITÀ DELLA VERSIONE 2.4 / 2.5
 ===============================

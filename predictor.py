@@ -139,10 +139,19 @@ def fit_goals_to_probs(target_1x2: dict, target_over: float | None, lh0: float, 
     return float(min(max(lh, 0.1), 5.0)), float(min(max(la, 0.1), 5.0))
 
 
-def pick_exact_score(M: np.ndarray, p1x2: dict) -> tuple[tuple[int, int], float]:
-    """Risultato esatto da proporre: il più probabile tra quelli coerenti con l'esito favorito.
-    (Il risultato più probabile "in assoluto" è quasi sempre 1-1 o 1-0 e contraddice spesso l'1X2.)"""
+SCORE_PICK_THRESHOLD = 0.40  # scelto con il backtest su 5.183 partite 2025/26 (tools/score_backtest.py)
+
+
+def pick_exact_score(M: np.ndarray, p1x2: dict, threshold: float = SCORE_PICK_THRESHOLD) -> tuple[tuple[int, int], float]:
+    """Risultato esatto da proporre.
+    Se una squadra è favorita (almeno 40%), il più probabile tra i risultati con la sua vittoria;
+    se la partita è equilibrata, il più probabile in assoluto (di solito 1-1).
+    Backtest 2025/26: 13,1% indovinati (come il "più probabile in assoluto", 13,2%), ma coerente
+    con l'1X2 nell'83% dei casi invece del 36%, e 1-1 solo nel 17% delle partite invece del 64%."""
     fav = max(p1x2, key=p1x2.get)
+    if fav == "X" or p1x2[fav] < threshold:
+        i, j = np.unravel_index(int(np.argmax(M)), M.shape)
+        return (int(i), int(j)), float(M[i, j])
     H, A = np.indices(M.shape)
     mask = (H > A) if fav == "1" else (H == A) if fav == "X" else (H < A)
     sub = np.where(mask, M, -1)

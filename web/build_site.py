@@ -71,6 +71,8 @@ def build_payload(data: dict, h: dict) -> dict:
                 "o25": r3(((r.get("blend") or {}).get("UnderOver25") or r["UnderOver25"])["Over"]),
                 "gg": r3(r["GoalNoGoal"]["Goal"]),
                 "sc": [[f"{i}-{j}", r3(q)] for (i, j), q in r["exact_scores"][:8]],
+                "pick": ["%d-%d" % r["score_pick"][0], r3(r["score_pick"][1])],
+                "top3p": r3(r["score_top3_p"]),
                 "sg": [[k, r3(v)] for k, v in r["SommaGol"].items()],
                 "mg": {k: r3(v) for k, v in r["Multigol"].items()},
                 "mgh": {k: r3(v) for k, v in r["MultigolHome"].items()},

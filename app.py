@@ -165,7 +165,7 @@ class FootballApp(ctk.CTk):
                         font=(FONT, 12)).pack(side="left", padx=10)
         head = ctk.CTkFrame(tab, fg_color=C["header"], corner_radius=8)
         head.pack(fill="x", padx=4, pady=(4, 0))
-        self._fixture_cols(head, ["Data", "Partita", "1", "X", "2", "Over 2.5", "Goal", "Ris. più prob.",
+        self._fixture_cols(head, ["Data", "Partita", "1", "X", "2", "Over 2.5", "Goal", "Ris. consigliato",
                                   "Quote 1-X-2", "Valore", ""], header=True)
         self.fixtures_frame = ctk.CTkScrollableFrame(tab, fg_color="transparent")
         self.fixtures_frame.pack(fill="both", expand=True, padx=0, pady=4)
@@ -352,7 +352,7 @@ class FootballApp(ctk.CTk):
             row.pack(fill="x", pady=1)
             p = m.best_1x2(r)
             best = max(p, key=p.get)
-            (sh, sa), _ = r["exact_scores"][0]
+            (sh, sa), _ = r["score_pick"]
             odds = f.get("odds")
             q = f"{odds['H']:.2f} {odds['D']:.2f} {odds['A']:.2f}" if odds else "—"
             val = ""
@@ -535,7 +535,7 @@ class FootballApp(ctk.CTk):
         self._tiles(c, [dict(title=f"Doppia chance {k}", value=pct(v).strip(), sub=f"quota equa {fair(v).strip()}",
                              hl=k == bdc) for k, v in dc.items()], big=18)
         if r.get("blend"):
-            self._note(c, "Solo modello:  " + "   ".join(f"{k} {pct(r['1X2'][k]).strip()}" for k in "1X2"))
+            self._note(c, "Solo modello:  " + "   ".join(f"{k} {pct(r['1X2_model'][k]).strip()}" for k in "1X2"))
 
         c = self._card(f, "Gol", 0, 2)
         lh, la = r["xg"]
@@ -547,11 +547,20 @@ class FootballApp(ctk.CTk):
                         dict(title="No Goal", value=pct(gg["NoGoal"]).strip(), sub=f"quota equa {fair(gg['NoGoal']).strip()}",
                              hl=gg["NoGoal"] > gg["Goal"])], big=18)
 
-        c = self._card(f, "Risultati esatti più probabili", 1, 0)
+        c = self._card(f, "Risultato esatto", 1, 0,
+                       subtitle="coerente con l'1X2 e con le quote" if r.get("blend") else "coerente con l'1X2")
+        (ph, pa_), pp = r["score_pick"]
+        top3 = r["exact_scores"][:3]
+        self._tiles(c, [dict(title="Risultato consigliato", value=f"{ph} - {pa_}", hl=True,
+                             sub=f"probabilità {pct(pp).strip()} · quota equa {fair(pp).strip()}"),
+                        dict(title="Primi 3 insieme", value=pct(r["score_top3_p"]).strip(),
+                             sub=" · ".join(f"{i}-{j}" for (i, j), _ in top3))], big=20)
         mx = r["exact_scores"][0][1]
         for (h, a), q in r["exact_scores"]:
             self._bar(c, f"{h} - {a}", q, scale=mx, color=OUT_COL["1" if h > a else "X" if h == a else "2"])
-        self._note(c, "Colore della barra: blu vittoria casa, grigio pareggio, arancio vittoria ospite.")
+        self._note(c, "Anche il risultato più probabile esce circa 1 volta su 8: nel backtest 2025/26 (5.183 partite) "
+                        "il risultato consigliato è stato indovinato nel 13% dei casi, quello vero era tra i primi 3 "
+                        "nel 34%. Colore della barra: blu vittoria casa, grigio pareggio, arancio vittoria ospite.")
 
         c = self._card(f, "Under / Over", 1, 1, subtitle="blu = Under · verde = Over")
         for l, v in r["UnderOver"].items():
@@ -780,6 +789,11 @@ class FootballApp(ctk.CTk):
             t = (f"{title}: {s['n']} partite concluse, {s['pending']} in attesa\n   1X2 indovinato "
                  f"{s['acc_1x2'] * 100:.0f}%  ·  Over/Under 2.5 {s['acc_over'] * 100:.0f}%  ·  Goal/No Goal "
                  f"{s['acc_gg'] * 100:.0f}%  ·  risultato esatto {s['acc_score'] * 100:.0f}%  ·  RPS {s['rps']:.3f}\n")
+            if s.get("n_top3"):
+                t += (f"   Risultato esatto (dall'8/12/2026, {s['n_top3']} partite): vero risultato tra i primi 3 "
+                      f"nel {s['acc_top3'] * 100:.0f}% dei casi"
+                      + (f"; il modello si aspettava di indovinare il {s['exp_score'] * 100:.0f}%" if s.get('exp_score') else "")
+                      + "\n")
             if s.get("n_sure"):
                 t += f"   Pronostici con almeno il 60%: {s['n_sure']}, indovinati {s['acc_sure'] * 100:.0f}%\n"
             v = s.get("value")

@@ -29,7 +29,7 @@ def collect(data: dict, days: int = 7, leagues: list | None = None) -> list[dict
                 continue
             p = m.best_1x2(r)
             over = ((r.get("blend") or {}).get("UnderOver25") or r["UnderOver25"])["Over"]
-            (sh, sa), sp = r["exact_scores"][0]
+            (sh, sa), sp = r["score_pick"]
             bv = best_value(r)
             ang = (r.get("Stats") or {}).get("Angoli")
             car = (r.get("Stats") or {}).get("Cartellini")
@@ -63,7 +63,7 @@ def to_excel(rows: list, path: str):
     ws = wb.active
     ws.title = "Pronostici"
     head = ["Campionato", "Giorno", "Ora", "Casa", "Ospite", "1", "X", "2", "Pron.", "Doppia ch.", "Over 2.5",
-            "Goal", "Ris. più prob.", "Gol attesi casa", "Gol attesi ospite", "1X2 1°T", "Angoli attesi",
+            "Goal", "Ris. consigliato", "Gol attesi casa", "Gol attesi ospite", "1X2 1°T", "Angoli attesi",
             "Cartellini attesi", "Quota 1", "Quota X", "Quota 2", "Valore"]
     ws.append([f"Pronostici Football Predictor Pro — creato il {datetime.now():%d/%m/%Y %H:%M}"])
     ws["A1"].font = Font(bold=True, size=13)

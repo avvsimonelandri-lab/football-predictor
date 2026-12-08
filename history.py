@@ -84,7 +84,7 @@ def snapshot(h: dict, data: dict, blend_w: float, now: datetime | None = None, x
             b = r.get("blend") or {}
             over = (b.get("UnderOver25") or r["UnderOver25"])["Over"]
             bv = best_value(r)
-            (sh, sa), _ = r["exact_scores"][0]
+            (sh, sa), _ = r["score_pick"]
             h["entries"][k] = {
                 "league": league, "date": f["date"], "time": f.get("time", ""),
                 "home": f["home"], "away": f["away"], "saved_at": now.isoformat(timespec="minutes"),
@@ -93,9 +93,8 @@ def snapshot(h: dict, data: dict, blend_w: float, now: datetime | None = None, x
                 "combined": bool(r.get("blend")),
                 "over": round(over, 4), "gg": round(r["GoalNoGoal"]["Goal"], 4),
                 "score": f"{sh}-{sa}", "odds": f.get("odds"),
-                "score_pick": "%d-%d" % r["score_pick"][0] if r.get("score_pick") else None,
-                "score_pick_p": round(r["score_pick"][1], 4) if r.get("score_pick") else None,
-                "score_p": round(r["exact_scores"][0][1], 4),
+                "score_p": round(r["score_pick"][1], 4),
+                "score_top": "%d-%d" % r["exact_scores"][0][0],
                 "top3": ["%d-%d" % ij for ij, _ in r["exact_scores"][:3]],
                 "value": {"market": bv["market"], "odds": bv["odds"], "ev": round(bv["ev"], 4)} if bv else None,
                 "result": None,
@@ -156,7 +155,15 @@ def summary(h: dict, league: str | None = None) -> dict:
     out["rps"] = sum(_rps(e["p"], _outcome(e["result"])) for e in es) / n
     out["acc_over"] = sum((e["over"] > 0.5) == (e["result"]["hg"] + e["result"]["ag"] > 2.5) for e in es) / n
     out["acc_gg"] = sum((e["gg"] > 0.5) == (e["result"]["hg"] > 0 and e["result"]["ag"] > 0) for e in es) / n
-    out["acc_score"] = sum(e["score"] == f"{e['result']['hg']}-{e['result']['ag']}" for e in es) / n
+    real = lambda e: f"{e['result']['hg']}-{e['result']['ag']}"
+    out["acc_score"] = sum(e["score"] == real(e) for e in es) / n
+    t3 = [e for e in es if e.get("top3")]
+    if t3:
+        out["n_top3"] = len(t3)
+        out["acc_top3"] = sum(real(e) in e["top3"] for e in t3) / len(t3)
+        sp = [e for e in t3 if e.get("score_p")]
+        if sp:
+            out["exp_score"] = sum(e["score_p"] for e in sp) / len(sp)   # percentuale attesa di indovinati
     sure = [e for e in es if max(e["p"].values()) >= 0.6]
     if sure:
         out["n_sure"] = len(sure)

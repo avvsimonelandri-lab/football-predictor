@@ -74,6 +74,8 @@ h1 small{font-weight:600;color:var(--accent);font-size:12px;margin-left:6px;lett
 .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
 .box h4{margin:0 0 6px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .box h5{margin:10px 0 4px;font-size:12px;color:var(--text)}
+.box .pick{margin:0 0 8px;font-size:13.5px}
+.box .pick b{font-size:16px}
 .boxes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .boxes .box{margin:0}
 .tiles{display:grid;gap:6px;margin:4px 0}
@@ -229,7 +231,7 @@ function renderMatches(L){
       <div class="row1"><div class="time">${esc(m.t||"")}</div><div class="teams"><div>${esc(m.h)}</div><div>${esc(m.a)}</div></div>${val}</div>
       <div class="bar3"><i style="width:${m.p["1"]*100}%;background:var(--home)"></i><i style="width:${m.p.X*100}%;background:var(--draw)"></i><i style="width:${m.p["2"]*100}%;background:var(--away)"></i></div>
       <div class="pcts">${["1","X","2"].map(k=>`<span class="${k===best?"best":""}">${k} <b>${pc(m.p[k])}</b></span>`).join("")}</div>
-      <div class="kv"><span>Over 2.5 ${pc(m.o25)}</span><span>Goal ${pc(m.gg)}</span><span>Ris. ${esc(m.sc[0][0])}</span>${m.ang?`<span>Angoli ${(m.ang.e[0]+m.ang.e[1]).toFixed(1)}</span>`:""}</div>
+      <div class="kv"><span>Over 2.5 ${pc(m.o25)}</span><span>Goal ${pc(m.gg)}</span><span>Ris. ${esc((m.pick||m.sc[0])[0])}</span>${m.ang?`<span>Angoli ${(m.ang.e[0]+m.ang.e[1]).toFixed(1)}</span>`:""}</div>
     </div><div class="more"></div></div>`;
   });
   return h + '<div class="hint">Tocca una partita per l\'analisi completa</div>';
@@ -254,7 +256,7 @@ function dMain(m){
     tiles([{t:"Goal",v:pc(gg),s:"quota equa "+fair(gg),hl:gg>=ng},{t:"No Goal",v:pc(ng),s:"quota equa "+fair(ng),hl:ng>gg}]));
   h += `<div class="boxes">`;
   const mx = m.sc[0][1];
-  h += box("Risultati esatti", m.sc.map(([s,v])=>{const [a,b]=s.split("-").map(Number);return bar(s,v,mx,OUT[a>b?"1":a===b?"X":"2"]);}).join("") +
+  h += box("Risultati esatti", (m.pick?`<p class="pick">Consigliato <b>${esc(m.pick[0])}</b> · ${pc(m.pick[1])} — i primi 3 insieme ${pc(m.top3p)}</p>`:"") + m.sc.map(([s,v])=>{const [a,b]=s.split("-").map(Number);return bar(s,v,mx,OUT[a>b?"1":a===b?"X":"2"]);}).join("") +
     note("Blu vittoria casa, grigio pareggio, arancio vittoria ospite."));
   h += box("Under / Over", Object.entries(m.uo).map(([l,p])=>uo(l, l==="2.5"&&m.o25!=null?[1-m.o25,m.o25]:p)).join("") +
     note("blu = Under · verde = Over") + (m.sg?`<h5>Somma gol esatta</h5>`+(()=>{const ms=Math.max(...m.sg.map(x=>x[1]));return m.sg.map(([k,v])=>bar(k+" gol",v,ms)).join("");})():""));
