@@ -85,6 +85,12 @@ def main():
                         s["exp_top1"] += float(M[top[0]])
                         s["exp_cond"] += float(M[cond])
                         s["out_ok"] += max(p, key=p.get) == outcome(*real)
+                        fav = max(p, key=p.get)
+                        for th in (0.40, 0.45, 0.50, 0.55):
+                            hyb = cond if (fav != "X" and p[fav] >= th) else top[0]
+                            s[f"ibrido_{th:.2f}"] += hyb == real
+                            s[f"ibrido_{th:.2f}_1_1"] += hyb == (1, 1)
+                            s[f"ibrido_{th:.2f}_coerente"] += outcome(*hyb) == fav
                         b = min(int(float(M[cond]) * 100) // 2 * 2, 20)
                         calib[v][b][0] += float(M[cond]); calib[v][b][1] += cond == real
                     n_l += 1
@@ -102,6 +108,7 @@ def main():
             "piu_probabile_coerente_con_1x2": s["coerente_top1"] / n,
             "attesi_piu_probabile": s["exp_top1"] / n, "attesi_coerente": s["exp_cond"] / n,
             "esito_1x2_indovinato": s["out_ok"] / n,
+            **{k: x / n for k, x in s.items() if k.startswith("ibrido_")},
             "calibrazione_coerente": {f"{k}-{k + 2}%": {"n": c[1] if False else None, "prevista": c[0], "ok": c[1]}
                                       for k, c in sorted(calib[v].items())},
         }
