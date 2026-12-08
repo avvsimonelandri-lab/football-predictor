@@ -63,7 +63,7 @@ def build_payload(data: dict, h: dict) -> dict:
             item = {
                 "d": f["date"], "t": f.get("time", ""), "h": f["home"], "a": f["away"],
                 "p": {k: r3(v) for k, v in p.items()},
-                "pm": {k: r3(v) for k, v in r["1X2"].items()},
+                "pm": {k: r3(v) for k, v in r.get("1X2_model", r["1X2"]).items()},
                 "comb": bool(r.get("blend")),
                 "xg": [r3(r["xg"][0]), r3(r["xg"][1])],
                 "dc": {k: r3(v) for k, v in r["DoppiaChance"].items()},

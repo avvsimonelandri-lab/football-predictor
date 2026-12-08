@@ -103,6 +103,53 @@ def count_pmf(mean: float, phi: float, kmax: int) -> np.ndarray:
     return p / p.sum()
 
 
+def dc_matrix(lh: float, la: float, rho: float, kmax: int = MAX_GOALS) -> np.ndarray:
+    """Matrice dei risultati esatti (Poisson con correzione Dixon-Coles per 0-0, 1-0, 0-1, 1-1)."""
+    g = np.arange(kmax + 1)
+    M = np.outer(poisson.pmf(g, lh), poisson.pmf(g, la))
+    M[0, 0] *= max(1e-6, 1 - lh * la * rho)
+    M[0, 1] *= max(1e-6, 1 + lh * rho)
+    M[1, 0] *= max(1e-6, 1 + la * rho)
+    M[1, 1] *= max(1e-6, 1 - rho)
+    return M / M.sum()
+
+
+def _probs_from_matrix(M):
+    H, A = np.indices(M.shape)
+    return (float(M[H > A].sum()), float(M[H == A].sum()), float(M[H < A].sum()), float(M[(H + A) > 2.5].sum()))
+
+
+def fit_goals_to_probs(target_1x2: dict, target_over: float | None, lh0: float, la0: float, rho: float):
+    """Trova i gol attesi (casa, ospite) la cui matrice riproduce le probabilità indicate
+    (1X2 e, se c'è, Over 2.5). Serve a rendere risultato esatto, under/over, multigol e
+    primo tempo coerenti con la stima combinata modello + quote."""
+    t = np.array([target_1x2["1"], target_1x2["X"], target_1x2["2"]])
+    def loss(x):
+        lh, la = np.exp(x)
+        p1, px, p2, po = _probs_from_matrix(dc_matrix(lh, la, rho))
+        e = np.sum((np.array([p1, px, p2]) - t) ** 2)
+        if target_over is not None:
+            e += (po - target_over) ** 2
+        # debole ancoraggio ai gol del modello quando le quote non bastano a fissare due numeri
+        e += 1e-4 * ((x[0] - math.log(lh0)) ** 2 + (x[1] - math.log(la0)) ** 2)
+        return e
+    r = minimize(loss, np.log([max(lh0, 0.15), max(la0, 0.15)]), method="Nelder-Mead",
+                 options={"xatol": 1e-4, "fatol": 1e-9, "maxiter": 400})
+    lh, la = np.exp(r.x)
+    return float(min(max(lh, 0.1), 5.0)), float(min(max(la, 0.1), 5.0))
+
+
+def pick_exact_score(M: np.ndarray, p1x2: dict) -> tuple[tuple[int, int], float]:
+    """Risultato esatto da proporre: il più probabile tra quelli coerenti con l'esito favorito.
+    (Il risultato più probabile "in assoluto" è quasi sempre 1-1 o 1-0 e contraddice spesso l'1X2.)"""
+    fav = max(p1x2, key=p1x2.get)
+    H, A = np.indices(M.shape)
+    mask = (H > A) if fav == "1" else (H == A) if fav == "X" else (H < A)
+    sub = np.where(mask, M, -1)
+    i, j = np.unravel_index(int(np.argmax(sub)), M.shape)
+    return (int(i), int(j)), float(M[i, j])
+
+
 class FootballPredictor:
     def __init__(self, league_data: dict, ref_date: date | None = None, xi: float = DEFAULT_XI,
                  alpha: float = DEFAULT_ALPHA, matches: list | None = None, blend_w: float | None = None,
@@ -298,14 +345,7 @@ class FootballPredictor:
         if not xg:
             return None
         lh, la = xg
-        g = np.arange(MAX_GOALS + 1)
-        M = np.outer(poisson.pmf(g, lh), poisson.pmf(g, la))
-        r = self.rho
-        M[0, 0] *= max(1e-6, 1 - lh * la * r)
-        M[0, 1] *= max(1e-6, 1 + lh * r)
-        M[1, 0] *= max(1e-6, 1 + la * r)
-        M[1, 1] *= max(1e-6, 1 - r)
-        return M / M.sum()
+        return dc_matrix(lh, la, self.rho)
 
     def halftime(self, lh: float, la: float) -> dict:
         sh, sa = self.ht_share
@@ -356,6 +396,20 @@ class FootballPredictor:
         if M is None:
             return None
         lh, la = self.expected_goals(home, away)
+        xg_model = (lh, la)
+        model_1x2 = dict(zip("1X2", _probs_from_matrix(M)[:3]))
+        model_over = _probs_from_matrix(M)[3]
+        mk = None
+        if odds:
+            # stima combinata (modello + quote) e gol attesi coerenti con essa: da qui derivano
+            # risultati esatti, under/over, goal, multigol, primo tempo
+            mk = market_analysis({"1X2": model_1x2, "UnderOver25": {"Over": model_over, "Under": 1 - model_over}},
+                                 odds, self.blend_w)
+            b = mk.get("blend") or {}
+            if b.get("1X2"):
+                tov = (b.get("UnderOver25") or {}).get("Over")
+                lh, la = fit_goals_to_probs(b["1X2"], tov, lh, la, self.rho)
+                M = dc_matrix(lh, la, self.rho)
         H, A = np.indices(M.shape)
         T = H + A
         p = lambda mask: float(M[mask].sum())
@@ -363,10 +417,16 @@ class FootballPredictor:
         p1, px, p2 = p(H > A), p(H == A), p(H < A)
         flat = sorted(((int(i), int(j), float(M[i, j])) for i in range(M.shape[0]) for j in range(M.shape[1])),
                       key=lambda x: -x[2])
+        pick, pick_p = pick_exact_score(M, {"1": p1, "X": px, "2": p2})
+        top3 = flat[:3]
         res = {
             "home": home, "away": away,
             "xg": (lh, la),
+            "xg_model": xg_model,
             "exact_scores": [((i, j), q) for i, j, q in flat[:10]],
+            "score_pick": (pick, pick_p),
+            "score_top3_p": sum(q for _, _, q in top3),
+            "1X2_model": model_1x2,
             "1X2": {"1": p1, "X": px, "2": p2},
             "DoppiaChance": {"1X": p1 + px, "X2": px + p2, "12": p1 + p2},
             "UnderOver": {f"{l}": {"Under": p(T < l), "Over": p(T > l)} for l in (0.5, 1.5, 2.5, 3.5, 4.5)},
@@ -392,9 +452,9 @@ class FootballPredictor:
         if extras:
             res["PrimoTempo"] = self.halftime(lh, la)
             res["Stats"] = {name: self.stat_markets(name, home, away) for name in STATS}
-        if odds:
-            res["market"] = market_analysis(res, odds, self.blend_w)
-            res["blend"] = res["market"].get("blend")
+        if mk:
+            res["market"] = mk
+            res["blend"] = mk.get("blend")
         return res
 
     def best_1x2(self, res: dict) -> dict:

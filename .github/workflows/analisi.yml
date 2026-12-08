@@ -1,0 +1,26 @@
+# Analisi dei risultati esatti su dati reali con quote (avvio manuale da Actions).
+name: Analisi risultati esatti
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  analisi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install numpy scipy certifi
+      - run: python tools/score_backtest.py
+      - name: Salva il risultato
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f state/analisi_esatti.json
+          git commit -m "Analisi risultati esatti" && git pull --rebase && git push
