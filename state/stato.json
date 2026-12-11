@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-10T09:53:38",
+ "aggiornato": "2026-12-11T06:57:31",
  "problemi": [],
  "chiave_football_data_org": true,
  "peso_modello": 0.0,
@@ -24,7 +24,7 @@
    "giocate": 153,
    "ultimo": "2026-12-06",
    "da_football_data_org": 13,
-   "prossime": 36
+   "prossime": 37
   },
   "Championship": {
    "fonte": "football-data.co.uk",
