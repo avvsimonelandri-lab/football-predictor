@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-15T20:38:18",
+ "aggiornato": "2026-12-16T08:54:40",
  "problemi": [],
  "chiave_football_data_org": true,
  "peso_modello": 0.0,
@@ -10,7 +10,7 @@
    "giocate": 150,
    "ultimo": "2026-12-14",
    "da_football_data_org": 0,
-   "prossime": 20
+   "prossime": 30
   },
   "Serie B": {
    "fonte": "football-data.co.uk",
