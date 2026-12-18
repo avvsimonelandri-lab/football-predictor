@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-17T21:37:37",
+ "aggiornato": "2026-12-18T06:33:44",
  "problemi": [],
  "chiave_football_data_org": true,
  "peso_modello": 0.0,
@@ -80,7 +80,7 @@
    "giocate": 142,
    "ultimo": "2026-12-13",
    "da_football_data_org": 0,
-   "prossime": 8
+   "prossime": 9
   },
   "Primeira Liga": {
    "fonte": "football-data.co.uk",
