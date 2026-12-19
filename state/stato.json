@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-19T20:52:44",
+ "aggiornato": "2026-12-20T00:09:27",
  "problemi": [],
  "chiave_football_data_org": true,
  "peso_modello": 0.0,
@@ -7,17 +7,17 @@
  "campionati": {
   "Serie A": {
    "fonte": "football-data.co.uk + football-data.org",
-   "giocate": 154,
+   "giocate": 155,
    "ultimo": "2026-12-19",
-   "da_football_data_org": 4,
-   "prossime": 6
+   "da_football_data_org": 5,
+   "prossime": 5
   },
   "Serie B": {
    "fonte": "football-data.co.uk",
    "giocate": 170,
    "ultimo": "2026-12-13",
    "da_football_data_org": 0,
-   "prossime": 9
+   "prossime": 2
   },
   "Premier League": {
    "fonte": "football-data.co.uk + football-data.org",
@@ -28,38 +28,38 @@
   },
   "Championship": {
    "fonte": "football-data.co.uk + football-data.org",
-   "giocate": 263,
-   "ultimo": "2026-12-19",
-   "da_football_data_org": 11,
-   "prossime": 1
+   "giocate": 253,
+   "ultimo": "2026-12-18",
+   "da_football_data_org": 1,
+   "prossime": 30
   },
   "LaLiga": {
    "fonte": "football-data.co.uk + football-data.org",
-   "giocate": 180,
+   "giocate": 181,
    "ultimo": "2026-12-19",
-   "da_football_data_org": 18,
-   "prossime": 7
+   "da_football_data_org": 19,
+   "prossime": 6
   },
   "LaLiga 2": {
    "fonte": "football-data.co.uk",
    "giocate": 198,
    "ultimo": "2026-12-14",
    "da_football_data_org": 0,
-   "prossime": 11
+   "prossime": 6
   },
   "Bundesliga": {
    "fonte": "football-data.co.uk + football-data.org",
-   "giocate": 118,
-   "ultimo": "2026-12-18",
-   "da_football_data_org": 1,
-   "prossime": 8
+   "giocate": 123,
+   "ultimo": "2026-12-19",
+   "da_football_data_org": 6,
+   "prossime": 3
   },
   "2. Bundesliga": {
    "fonte": "football-data.co.uk",
    "giocate": 135,
    "ultimo": "2026-12-13",
    "da_football_data_org": 0,
-   "prossime": 7
+   "prossime": 3
   },
   "Ligue 1": {
    "fonte": "football-data.co.uk + football-data.org",
@@ -77,38 +77,38 @@
   },
   "Eredivisie": {
    "fonte": "football-data.co.uk + football-data.org",
-   "giocate": 145,
+   "giocate": 146,
    "ultimo": "2026-12-19",
-   "da_football_data_org": 3,
-   "prossime": 6
+   "da_football_data_org": 4,
+   "prossime": 5
   },
   "Primeira Liga": {
-   "fonte": "football-data.co.uk",
-   "giocate": 125,
-   "ultimo": "2026-12-14",
-   "da_football_data_org": 0,
-   "prossime": 7
+   "fonte": "football-data.co.uk + football-data.org",
+   "giocate": 127,
+   "ultimo": "2026-12-19",
+   "da_football_data_org": 2,
+   "prossime": 5
   },
   "Jupiler Pro League": {
    "fonte": "football-data.co.uk",
    "giocate": 126,
    "ultimo": "2026-12-13",
    "da_football_data_org": 0,
-   "prossime": 8
+   "prossime": 4
   },
   "Süper Lig": {
    "fonte": "football-data.co.uk",
    "giocate": 135,
    "ultimo": "2026-12-14",
    "da_football_data_org": 0,
-   "prossime": 7
+   "prossime": 4
   },
   "Scottish Premiership": {
    "fonte": "football-data.co.uk",
    "giocate": 105,
    "ultimo": "2026-12-13",
    "da_football_data_org": 0,
-   "prossime": 6
+   "prossime": 2
   }
  }
 }
