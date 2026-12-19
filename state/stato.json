@@ -1,15 +1,15 @@
 {
- "aggiornato": "2026-12-19T06:24:36",
+ "aggiornato": "2026-12-19T15:17:19",
  "problemi": [],
  "chiave_football_data_org": true,
  "peso_modello": 0.0,
  "peso_xg": 0.3,
  "campionati": {
   "Serie A": {
-   "fonte": "football-data.co.uk",
-   "giocate": 150,
-   "ultimo": "2026-12-14",
-   "da_football_data_org": 0,
+   "fonte": "football-data.co.uk + football-data.org",
+   "giocate": 152,
+   "ultimo": "2026-12-18",
+   "da_football_data_org": 2,
    "prossime": 8
   },
   "Serie B": {
