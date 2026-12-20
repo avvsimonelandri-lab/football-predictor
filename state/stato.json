@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-20T06:14:33",
+ "aggiornato": "2026-12-20T15:38:14",
  "problemi": [],
  "chiave_football_data_org": true,
  "peso_modello": 0.0,
@@ -49,9 +49,9 @@
   },
   "Bundesliga": {
    "fonte": "football-data.co.uk + football-data.org",
-   "giocate": 118,
-   "ultimo": "2026-12-18",
-   "da_football_data_org": 1,
+   "giocate": 123,
+   "ultimo": "2026-12-19",
+   "da_football_data_org": 6,
    "prossime": 3
   },
   "2. Bundesliga": {
@@ -77,9 +77,9 @@
   },
   "Eredivisie": {
    "fonte": "football-data.co.uk + football-data.org",
-   "giocate": 146,
-   "ultimo": "2026-12-19",
-   "da_football_data_org": 4,
+   "giocate": 143,
+   "ultimo": "2026-12-18",
+   "da_football_data_org": 1,
    "prossime": 5
   },
   "Primeira Liga": {
