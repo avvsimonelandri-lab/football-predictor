@@ -139,15 +139,16 @@ def fit_goals_to_probs(target_1x2: dict, target_over: float | None, lh0: float, 
     return float(min(max(lh, 0.1), 5.0)), float(min(max(la, 0.1), 5.0))
 
 
-SCORE_PICK_THRESHOLD = 0.40  # scelto con il backtest su 5.183 partite 2025/26 (tools/score_backtest.py)
+SCORE_PICK_THRESHOLD = 0.55  # scelto con il backtest su 15.743 partite 2023/24-2025/26 (15 campionati)
 
 
 def pick_exact_score(M: np.ndarray, p1x2: dict, threshold: float = SCORE_PICK_THRESHOLD) -> tuple[tuple[int, int], float]:
     """Risultato esatto da proporre.
-    Se una squadra è favorita (almeno 40%), il più probabile tra i risultati con la sua vittoria;
-    se la partita è equilibrata, il più probabile in assoluto (di solito 1-1).
-    Backtest 2025/26: 13,1% indovinati (come il "più probabile in assoluto", 13,2%), ma coerente
-    con l'1X2 nell'83% dei casi invece del 36%, e 1-1 solo nel 17% delle partite invece del 64%."""
+    Se una squadra è favorita (almeno 55%), il più probabile tra i risultati con la sua vittoria;
+    altrimenti il più probabile in assoluto (spesso 1-1).
+    Backtest su 15.743 partite (2023/24, 2024/25, 2025/26, previsioni fatte solo con i dati precedenti):
+    soglia 55% -> 13,2% indovinati, come il più probabile in assoluto (13,2%) e stabile in tutte e tre le
+    stagioni; con la vecchia soglia 40% si scendeva al 12,5% (storico reale dall'8/12/2026: 8%)."""
     fav = max(p1x2, key=p1x2.get)
     if fav == "X" or p1x2[fav] < threshold:
         i, j = np.unravel_index(int(np.argmax(M)), M.shape)

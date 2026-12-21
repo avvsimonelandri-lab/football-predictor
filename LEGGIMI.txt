@@ -93,6 +93,20 @@ Sono stime statistiche, non certezze. Il modello non conosce infortuni, squalifi
 e turnover. Il gioco è vietato ai minori e può causare dipendenza.
 
 
+NOVITÀ DELLA VERSIONE 2.7 — RISULTATI ESATTI PIÙ PRECISI
+- La regola della 2.6 (risultato della squadra favorita già dal 40%) faceva indovinare
+  MENO risultati esatti: nello storico reale dall'8/12/2026 l'8% (249 partite), contro il
+  10% del risultato più probabile. Ora il risultato della favorita si usa solo se ha
+  almeno il 55%; altrimenti si propone il risultato più probabile in assoluto.
+- Verifica su 15.743 partite reali (2023/24, 2024/25, 2025/26, 15 campionati, previsioni
+  fatte solo con i dati disponibili prima della partita):
+      regola 2.6 (soglia 40%)        12,5% risultati esatti indovinati
+      regola 2.7 (soglia 55%)        13,2%  (13,1% / 13,1% / 13,5% nelle tre stagioni)
+      quote dei bookmaker da sole    13,3%
+  Provata anche una correzione dei singoli risultati (1-1, 2-1, 2-2...) stimata sui
+  dati: migliora poco le probabilità ma non aumenta i risultati indovinati, quindi non
+  è stata adottata. Circa 13% è il limite pratico: nemmeno i bookmaker fanno meglio.
+
 NOVITÀ DELLA VERSIONE 2.6 — RISULTATI ESATTI
 - Prima l'app indicava 1-1 in 3 partite su 4 (874 su 1.160 nello storico), spesso in
   contrasto con il pronostico 1X2. Ora il "risultato consigliato" è il più probabile tra
@@ -103,7 +117,8 @@ NOVITÀ DELLA VERSIONE 2.6 — RISULTATI ESATTI
 - Accanto al consigliato: i primi 3 risultati e la loro probabilità complessiva.
 - Verifica su 5.183 partite reali 2025/26 (15 campionati, previsioni fatte solo con i
   dati disponibili prima della partita):
-      risultato esatto indovinato   12,7% (prima)  ->  13,1% (ora)
+      risultato esatto indovinato   12,7% (prima)  ->  13,1% (ora)  [corretto nella 2.7:
+                                    con la stima combinata era 12,6%]
       vero risultato tra i primi 3  32,7%          ->  33,7%
       1-1 indicato                  66% partite    ->  17%
       coerente con il pronostico    34%            ->  83%
