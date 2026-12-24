@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-24T01:28:50",
+ "aggiornato": "2026-12-24T12:39:22",
  "problemi": [],
  "chiave_football_data_org": true,
  "peso_modello": 0.0,
@@ -83,10 +83,10 @@
    "prossime": 8
   },
   "Primeira Liga": {
-   "fonte": "football-data.co.uk + football-data.org",
-   "giocate": 133,
+   "fonte": "football-data.co.uk",
+   "giocate": 134,
    "ultimo": "2026-12-22",
-   "da_football_data_org": 1,
+   "da_football_data_org": 0,
    "prossime": 14
   },
   "Jupiler Pro League": {
