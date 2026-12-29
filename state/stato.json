@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-29T04:02:03",
+ "aggiornato": "2026-12-29T13:43:34",
  "problemi": [],
  "chiave_football_data_org": true,
  "peso_modello": 0.05,
@@ -24,14 +24,14 @@
    "giocate": 186,
    "ultimo": "2026-12-27",
    "da_football_data_org": 16,
-   "prossime": 36
+   "prossime": 10
   },
   "Championship": {
    "fonte": "football-data.co.uk",
    "giocate": 276,
    "ultimo": "2026-12-26",
    "da_football_data_org": 0,
-   "prossime": 30
+   "prossime": 12
   },
   "LaLiga": {
    "fonte": "football-data.co.uk + football-data.org",
@@ -87,7 +87,7 @@
    "giocate": 138,
    "ultimo": "2026-12-28",
    "da_football_data_org": 0,
-   "prossime": 14
+   "prossime": 3
   },
   "Jupiler Pro League": {
    "fonte": "football-data.co.uk",
@@ -108,7 +108,7 @@
    "giocate": 117,
    "ultimo": "2026-12-27",
    "da_football_data_org": 0,
-   "prossime": 0
+   "prossime": 6
   }
  }
 }
