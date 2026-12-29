@@ -548,7 +548,7 @@ class FootballApp(ctk.CTk):
                              hl=gg["NoGoal"] > gg["Goal"])], big=18)
 
         c = self._card(f, "Risultato esatto", 1, 0,
-                       subtitle="coerente con l'1X2 e con le quote" if r.get("blend") else "coerente con l'1X2")
+                       subtitle="stima combinata modello + quote" if r.get("blend") else "stima del modello")
         (ph, pa_), pp = r["score_pick"]
         top3 = r["exact_scores"][:3]
         self._tiles(c, [dict(title="Risultato consigliato", value=f"{ph} - {pa_}", hl=True,
@@ -558,7 +558,7 @@ class FootballApp(ctk.CTk):
         mx = r["exact_scores"][0][1]
         for (h, a), q in r["exact_scores"]:
             self._bar(c, f"{h} - {a}", q, scale=mx, color=OUT_COL["1" if h > a else "X" if h == a else "2"])
-        self._note(c, "Anche il risultato più probabile esce circa 1 volta su 8: nel backtest 2025/26 (5.183 partite) "
+        self._note(c, "Anche il risultato più probabile esce circa 1 volta su 8: nel backtest 2023-2026 (15.743 partite) "
                         "il risultato consigliato è stato indovinato nel 13% dei casi, quello vero era tra i primi 3 "
                         "nel 34%. Colore della barra: blu vittoria casa, grigio pareggio, arancio vittoria ospite.")
 
