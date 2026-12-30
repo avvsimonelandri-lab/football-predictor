@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-29T23:16:13",
+ "aggiornato": "2026-12-30T07:44:14",
  "problemi": [],
  "chiave_football_data_org": true,
  "peso_modello": 0.05,
@@ -31,7 +31,7 @@
    "giocate": 287,
    "ultimo": "2026-12-29",
    "da_football_data_org": 11,
-   "prossime": 1
+   "prossime": 20
   },
   "LaLiga": {
    "fonte": "football-data.co.uk + football-data.org",
@@ -87,7 +87,7 @@
    "giocate": 139,
    "ultimo": "2026-12-29",
    "da_football_data_org": 1,
-   "prossime": 2
+   "prossime": 1
   },
   "Jupiler Pro League": {
    "fonte": "football-data.co.uk",
